@@ -1,7 +1,7 @@
 # Commercial Lease Extractor
 
 A small command-line tool that reads a text-based commercial lease PDF, sends
-the complete document to Anthropic for structured extraction, and writes the
+the complete document to Gemini for structured extraction, and writes the
 results to an Excel workbook.
 
 ## Setup
@@ -12,8 +12,17 @@ Python 3.11 or newer is required.
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY="your-api-key"
 ```
+
+Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey), then
+copy your Gemini API key into the local `.env` file:
+
+```dotenv
+GEMINI_API_KEY="your-gemini-api-key"
+```
+
+The application loads this file automatically. It is excluded from Git and
+must not be committed.
 
 ## Run
 
@@ -47,13 +56,13 @@ The CLI entry point is `extract.py`. Application classes live in the
 lease_tool/
 ├── models/       Pydantic extraction models
 ├── readers/      Document reader contract and pdfplumber implementation
-├── extractors/   Lease extractor contract and Anthropic implementation
+├── extractors/   Lease extractor contract and Gemini implementation
 ├── writers/      Output writer contract and openpyxl implementation
 ├── pipeline.py   Extraction workflow orchestration
 ├── factory.py    Production component construction
 └── config.py     Model and field constants
 ```
 
-`LeaseToolFactory` assembles the pdfplumber reader, Anthropic extractor, and
+`LeaseToolFactory` assembles the pdfplumber reader, Gemini extractor, and
 openpyxl writer into an `ExtractionPipeline`. Each component implements a small
 interface so it can be replaced independently in tests or future versions.

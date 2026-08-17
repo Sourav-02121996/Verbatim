@@ -1,6 +1,6 @@
 """Application configuration constants."""
 
-MODEL = "claude-sonnet-4-5"
+MODEL = "gemini-2.5-flash"
 
 FIELD_NAMES = (
     "tenant",

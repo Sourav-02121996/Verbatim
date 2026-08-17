@@ -1,7 +1,7 @@
 """Factory for the lease extraction pipeline."""
 
 from lease_tool.config import MODEL
-from lease_tool.extractors import AnthropicLeaseExtractor
+from lease_tool.extractors import GeminiLeaseExtractor
 from lease_tool.pipeline import ExtractionPipeline
 from lease_tool.readers import PdfPlumberReader
 from lease_tool.writers import OpenpyxlExtractionWriter
@@ -15,6 +15,6 @@ class LeaseToolFactory:
         """Create a pipeline using the configured production components."""
         return ExtractionPipeline(
             reader=PdfPlumberReader(),
-            extractor=AnthropicLeaseExtractor(api_key=api_key, model=model),
+            extractor=GeminiLeaseExtractor(api_key=api_key, model=model),
             writer=OpenpyxlExtractionWriter(),
         )
